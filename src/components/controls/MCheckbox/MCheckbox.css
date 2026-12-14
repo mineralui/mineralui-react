@@ -101,10 +101,16 @@
     color: var(--mineral-error);
 }
 
-.checkbox .input {
+/*
+ * #61: the `.box >` prefix outranks the generic `position: relative` rule for box children (as for the
+ * tick below). Until now the input and the dash lost to it and sat side by side as flex items, which
+ * shrank the dash to 37.5% of the box and placed it near the centre only by accident.
+ */
+.checkbox .box > .input {
     appearance: none;
     -webkit-appearance: none;
     position: absolute;
+    inset: 0;
     opacity: 0;
     width: 100%;
     height: 100%;
@@ -112,16 +118,18 @@
     cursor: inherit;
 }
 
-.checkbox .indeterminate-mark {
+/* Same width as the flex layout gave it (37.5% of the box), now centred by design. */
+.checkbox .box > .indeterminate-mark {
     position: absolute;
-    top: 0%;
-    left: 0%;
-    transform: translate(-75%, 30%);
-    width: 60%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 37.5%;
     height: 2px;
     background: white;
     border-radius: 1px;
     opacity: 0;
+    pointer-events: none;
     transition: opacity var(--mineral-transition-fast);
 }
 

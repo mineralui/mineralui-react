@@ -1,6 +1,6 @@
 {
     "name": "@banzamel/mineralui",
-    "version": "2.9.2",
+    "version": "2.9.3",
     "description": "Modern React UI component framework with mineral dark aesthetic",
     "type": "module",
     "main": "dist/index.cjs",
@@ -322,12 +322,12 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Banzamel/mineralui-react.git"
+        "url": "git+https://github.com/mineralui/mineralui-react.git"
     },
     "author": "Rafal Polak",
     "homepage": "https://mineralui.io",
     "bugs": {
-        "url": "https://github.com/Banzamel/mineralui-react/issues"
+        "url": "https://github.com/mineralui/mineralui-react/issues"
     },
     "dependencies": {
         "highlight.js": "^11.11.1"

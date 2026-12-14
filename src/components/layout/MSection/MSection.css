@@ -31,6 +31,12 @@
     background: var(--mineral-dark-light);
 }
 
+/*
+ * #66: the band follows the theme (--mineral-dark is white in .theme-light, so a light grey band there),
+ * but the text used to be inherited from wherever the section sat. It now takes the theme text colour,
+ * like `.surface.inverse`, so the pair always matches.
+ */
 .section.inverse {
     background: color-mix(in srgb, var(--mineral-dark) 92%, black 8%);
+    color: var(--mineral-text);
 }

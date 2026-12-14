@@ -19,34 +19,45 @@
     border: 1px solid rgba(var(--color-rgb), 0.22);
 }
 
+/*
+ * #72: brand colours as opt-in tokens, read with the previous values as fallbacks (unset = same look):
+ * --mineral-credit-card-<brand>-rgb (RGB triplet: tint, border and text) and
+ * --mineral-credit-card-<brand>-text (any colour, text only), brand = visa | mastercard | amex | discover | maestro.
+ * Discover keeps its darker text (rgb 180, 83, 9) for contrast unless -text is set.
+ */
 .credit-card.input .credit-brand.visa {
-    background: rgba(20, 64, 174, 0.12);
-    border-color: rgba(20, 64, 174, 0.22);
-    color: rgba(20, 64, 174, 1);
+    --credit-brand-rgb: var(--mineral-credit-card-visa-rgb, 20, 64, 174);
+    background: rgba(var(--credit-brand-rgb), 0.12);
+    border-color: rgba(var(--credit-brand-rgb), 0.22);
+    color: var(--mineral-credit-card-visa-text, rgba(var(--credit-brand-rgb), 1));
 }
 
 .credit-card.input .credit-brand.mastercard {
-    background: rgba(234, 88, 12, 0.12);
-    border-color: rgba(234, 88, 12, 0.22);
-    color: rgba(234, 88, 12, 1);
+    --credit-brand-rgb: var(--mineral-credit-card-mastercard-rgb, 234, 88, 12);
+    background: rgba(var(--credit-brand-rgb), 0.12);
+    border-color: rgba(var(--credit-brand-rgb), 0.22);
+    color: var(--mineral-credit-card-mastercard-text, rgba(var(--credit-brand-rgb), 1));
 }
 
 .credit-card.input .credit-brand.amex {
-    background: rgba(8, 145, 178, 0.12);
-    border-color: rgba(8, 145, 178, 0.22);
-    color: rgba(8, 145, 178, 1);
+    --credit-brand-rgb: var(--mineral-credit-card-amex-rgb, 8, 145, 178);
+    background: rgba(var(--credit-brand-rgb), 0.12);
+    border-color: rgba(var(--credit-brand-rgb), 0.22);
+    color: var(--mineral-credit-card-amex-text, rgba(var(--credit-brand-rgb), 1));
 }
 
 .credit-card.input .credit-brand.discover {
-    background: rgba(245, 158, 11, 0.14);
-    border-color: rgba(245, 158, 11, 0.24);
-    color: rgba(180, 83, 9, 1);
+    --credit-brand-rgb: var(--mineral-credit-card-discover-rgb, 245, 158, 11);
+    background: rgba(var(--credit-brand-rgb), 0.14);
+    border-color: rgba(var(--credit-brand-rgb), 0.24);
+    color: var(--mineral-credit-card-discover-text, rgba(180, 83, 9, 1));
 }
 
 .credit-card.input .credit-brand.maestro {
-    background: rgba(109, 40, 217, 0.12);
-    border-color: rgba(109, 40, 217, 0.24);
-    color: rgba(109, 40, 217, 1);
+    --credit-brand-rgb: var(--mineral-credit-card-maestro-rgb, 109, 40, 217);
+    background: rgba(var(--credit-brand-rgb), 0.12);
+    border-color: rgba(var(--credit-brand-rgb), 0.24);
+    color: var(--mineral-credit-card-maestro-text, rgba(var(--credit-brand-rgb), 1));
 }
 
 .credit-card.input .credit.valid {

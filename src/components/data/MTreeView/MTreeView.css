@@ -43,7 +43,7 @@
 }
 
 .tree.color-dark {
-    --tree-color-rgb: var(--mineral-dark-rgb);
+    --tree-color-rgb: var(--mineral-dark-color-rgb);
     --tree-color: var(--mineral-dark-color);
 }
 

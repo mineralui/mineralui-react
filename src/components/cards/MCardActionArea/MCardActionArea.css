@@ -62,7 +62,7 @@
 }
 
 .card-action-area.color-dark {
-    --color-rgb: var(--mineral-dark-rgb);
+    --color-rgb: var(--mineral-dark-color-rgb);
 }
 
 .card-action-area.color-news {

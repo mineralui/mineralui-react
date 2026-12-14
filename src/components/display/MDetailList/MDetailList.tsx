@@ -4,6 +4,7 @@ import {cn} from '../../../utils/cn'
 import {MInline, MStack} from '../../layout'
 import {MLink, MText} from '../../typography'
 import type {MTextSize} from '../../typography'
+import type {MUtilityScale} from '../../../utils/layoutProps'
 import './MDetailList.css'
 
 // Maps the list's outer size to the secondary-text size used for labels and helper text.
@@ -14,6 +15,16 @@ const LABEL_SIZE_MAP: Record<MSize, MTextSize> = {
     md: 'sm',
     lg: 'md',
     xl: 'md',
+}
+
+// #71: gap between label, value and helper text. MStack's default `md` (12px) was never chosen for
+// this list and outweighed the row padding (2px at xs), so the label floated away from its value.
+const STACK_GAP_MAP: Record<MSize, MUtilityScale> = {
+    xs: 'xs',
+    sm: 'xs',
+    md: 'xs',
+    lg: 'sm',
+    xl: 'sm',
 }
 
 export function MDetailList({
@@ -52,7 +63,7 @@ export function MDetailList({
                 return (
                     <div key={key} className="detail-list-item">
                         <MInline justify={'between'} align={'start'}>
-                            <MStack>
+                            <MStack spacing={STACK_GAP_MAP[size]}>
                                 <MText size={labelSize} tone={'muted'}>
                                     {item.label}
                                 </MText>

@@ -24,11 +24,12 @@
     padding-bottom: var(--mineral-spacing-md);
 }
 
+/* #67: centred under the dots: time column + entry gap + half a dot, minus half the 1px line. */
 .day-schedule-card-entry::before {
     content: '';
     position: absolute;
     top: 2rem;
-    left: 5.7rem;
+    left: calc(4.75rem + var(--mineral-spacing-sm) + 1rem - 0.5px);
     bottom: 0;
     width: 1px;
     background-color: var(--mineral-border);
@@ -87,6 +88,7 @@
 .day-schedule-card-copy {
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: 2px;
     min-width: 0;
 }

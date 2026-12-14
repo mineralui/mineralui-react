@@ -115,6 +115,8 @@ button.surface {
 /*
  * 2.9.2: --mineral-surface-brand-action-bg (takes a gradient) and -text set the main action per theme.
  * The fill reaches under a transparent border, because a border colour cannot follow a gradient.
+ * #57: --mineral-surface-brand-action-hover-bg (takes a gradient) sets the hover; unset, the hover
+ * tints a set action-bg with 12% of the text colour, else matches `.button.filled:hover`.
  */
 .surface.brand .button.filled {
     --click-effect-color: rgba(var(--surface-brand-rgb), 0.28);
@@ -125,7 +127,10 @@ button.surface {
 }
 
 .surface.brand .button.filled:hover:not(.disabled) {
-    background: var(--surface-brand-action-hover-bg, rgba(var(--color-rgb), 0.88));
+    background: var(
+        --mineral-surface-brand-action-hover-bg,
+        var(--surface-brand-action-hover-bg, rgba(var(--color-rgb), 0.88))
+    );
     background-origin: border-box;
     border-color: transparent;
 }

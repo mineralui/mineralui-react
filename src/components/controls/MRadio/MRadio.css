@@ -70,7 +70,7 @@
     flex-shrink: 0;
 }
 
-.radio .circle > :not(.click-effect-layer):not(.dot) {
+.radio .circle > :not(.click-effect-layer) {
     position: relative;
     z-index: 1;
 }

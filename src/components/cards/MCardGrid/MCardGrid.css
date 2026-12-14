@@ -33,7 +33,7 @@
 }
 
 .card-grid.color-dark {
-    --color-rgb: var(--mineral-dark-rgb);
+    --color-rgb: var(--mineral-dark-color-rgb);
 }
 
 .card-grid.color-news {

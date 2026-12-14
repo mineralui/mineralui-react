@@ -70,7 +70,12 @@ export function MCardDaySchedule({
                                 {...timelineScrollProps}
                             >
                                 {timeline.map((item) => (
-                                    <MInline key={item.id} align={'start'} className="day-schedule-card-entry">
+                                    <MInline
+                                        key={item.id}
+                                        align={'start'}
+                                        wrap={'nowrap'}
+                                        className="day-schedule-card-entry"
+                                    >
                                         <span className="day-schedule-card-time">{item.time}</span>
                                         <div className="day-schedule-card-dot" data-color={item.color ?? color}>
                                             {tintCardChildren(item.icon, item.color ?? color)}

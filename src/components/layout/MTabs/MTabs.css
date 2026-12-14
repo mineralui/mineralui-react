@@ -76,9 +76,13 @@
 }
 
 .tabs .tabs-trigger:hover,
-.tabs .tabs-trigger:focus-visible,
-.tabs .tabs-trigger.active {
+.tabs .tabs-trigger:focus-visible {
     color: var(--tabs-accent, var(--mineral-primary));
+}
+
+/* #58: --mineral-tabs-active-text sets the active label apart from the accent (line, tint, hover). */
+.tabs .tabs-trigger.active {
+    color: var(--mineral-tabs-active-text, var(--tabs-accent, var(--mineral-primary)));
 }
 
 .tabs.underline.horizontal .tabs-trigger {

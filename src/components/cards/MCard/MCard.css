@@ -182,6 +182,14 @@ button.card.outlined {
     box-shadow: var(--mineral-card-shadow, var(--mineral-shadow-md));
 }
 
+/*
+ * #56: `.card` reads --mineral-card-border, so a global value framed every brand card despite
+ * outlined={false}. Brand is frameless unless `outlined` is passed, which reads the token again.
+ */
+.card.brand:not(.outlined) {
+    border: none;
+}
+
 .card.brand > .footer {
     border-top-color: var(--mineral-border);
 }
